@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup & Demo</title>
+    <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.8-min.js.gz"></script>
+    <link rel="stylesheet" href="styles.css">
+<script>
+  const API_KEY = "3110f50057ced37644acd2cd1e62d41b";
+
+  window.amplitude.init(API_KEY);
+
+  window.onload = function () {
+    amplitude.track("page_viewed");
+  };
+</script>
+</head>
+<body>
+    <div class="container">
+        <div class="button-group">
+            <button class="btn btn-signup" onclick="handleSignupClick()">
+    Signup
+</button>
+            <button class="btn btn-demo" onclick="handleDemoClick()">
+    Demo
+</button>
+        </div>
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script>
+        function handleSignupClick() {
+            amplitude.track('sign_up_clicked');
+            showNotification('Signup is clicked');
+        }
+
+        function handleDemoClick() {
+            amplitude.track('request_demo_clicked');
+            showNotification('Demo is clicked');
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
