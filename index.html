@@ -8,23 +8,29 @@
     <link rel="stylesheet" href="styles.css">
 
     <!-- AMPLITUDE START -->
-    <script src="https://cdn.amplitude.com/script/3110f50057ced37644acd2cd1e62d41b.js"></script>
+    <script src="https://cdn.amplitude.com/script/fbeb01ce053fb485a758c6b2616de46b.js"></script>
+
     <script>
-        window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));
+        window.addEventListener("load", function () {
 
-        window.amplitude.init('3110f50057ced37644acd2cd1e62d41b', {
-            fetchRemoteConfig: true,
-            autocapture: {
-                pageViews: true,
-                sessions: true,
-                elementInteractions: true,
-                fileDownloads: true,
-                formInteractions: true
-            }
+            // Session Replay (keep since they included it)
+            window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+
+            // Init SDK
+            window.amplitude.init("fbeb01ce053fb485a758c6b2616de46b", {
+                fetchRemoteConfig: true,
+                autocapture: {
+                    pageViews: true,
+                    sessions: true,
+                    elementInteractions: true,
+                    fileDownloads: true,
+                    formInteractions: true
+                }
+            });
+
+            // Manual page view event
+            window.amplitude.track("page_viewed");
         });
-
-        // Page view event (extra safety)
-        window.amplitude.track("page_viewed");
     </script>
     <!-- AMPLITUDE END -->
 </head>
@@ -32,6 +38,7 @@
 <body>
     <div class="container">
         <div class="button-group">
+
             <button class="btn btn-signup" onclick="handleSignupClick()">
                 Signup
             </button>
@@ -39,6 +46,7 @@
             <button class="btn btn-demo" onclick="handleDemoClick()">
                 Demo
             </button>
+
         </div>
 
         <div id="notification" class="notification"></div>
@@ -46,24 +54,25 @@
 
     <script>
         function handleSignupClick() {
-            window.amplitude.track('sign_up_clicked');
-            showNotification('Signup is clicked');
+            window.amplitude.track("sign_up_clicked");
+            showNotification("Signup clicked");
         }
 
         function handleDemoClick() {
-            window.amplitude.track('request_demo_clicked');
-            showNotification('Demo is clicked');
+            window.amplitude.track("request_demo_clicked");
+            showNotification("Demo clicked");
         }
 
         function showNotification(message) {
-            const notification = document.getElementById('notification');
+            const notification = document.getElementById("notification");
             notification.textContent = message;
-            notification.classList.add('show');
+            notification.classList.add("show");
 
             setTimeout(() => {
-                notification.classList.remove('show');
+                notification.classList.remove("show");
             }, 3000);
         }
     </script>
+
 </body>
 </html>
