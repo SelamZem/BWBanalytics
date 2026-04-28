@@ -5,22 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Signup & Demo</title>
 
-    <!-- Amplitude SDK -->
-    <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.8-min.js.gz"></script>
-
     <link rel="stylesheet" href="styles.css">
 
+    <!-- AMPLITUDE START -->
+    <script src="https://cdn.amplitude.com/script/3110f50057ced37644acd2cd1e62d41b.js"></script>
     <script>
-        const API_KEY = "3110f50057ced37644acd2cd1e62d41b";
+        window.amplitude.add(window.sessionReplay.plugin({sampleRate: 1}));
 
-        window.onload = function () {
-            // Initialize Amplitude AFTER SDK loads
-            window.amplitude.init(API_KEY);
+        window.amplitude.init('3110f50057ced37644acd1e62d41b', {
+            fetchRemoteConfig: true,
+            autocapture: {
+                pageViews: true,
+                sessions: true,
+                elementInteractions: true,
+                fileDownloads: true,
+                formInteractions: true
+            }
+        });
 
-            // Track page view
-            window.amplitude.track("page_viewed");
-        };
+        // Page view event (extra safety)
+        window.amplitude.track("page_viewed");
     </script>
+    <!-- AMPLITUDE END -->
 </head>
 
 <body>
