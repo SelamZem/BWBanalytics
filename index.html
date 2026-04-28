@@ -51,12 +51,30 @@
 
     <script>
         function handleSignupClick() {
-            window.amplitude.track("sign_up_clicked");
+            // Ensure Amplitude is ready before tracking
+            if (window.amplitude) {
+                window.amplitude.track("sign_up_clicked", {
+                    button_type: "signup",
+                    timestamp: new Date().toISOString()
+                });
+                console.log("Signup event tracked");
+            } else {
+                console.error("Amplitude not ready");
+            }
             showNotification("Signup clicked");
         }
 
         function handleDemoClick() {
-            window.amplitude.track("request_demo_clicked");
+            // Ensure Amplitude is ready before tracking
+            if (window.amplitude) {
+                window.amplitude.track("request_demo_clicked", {
+                    button_type: "demo",
+                    timestamp: new Date().toISOString()
+                });
+                console.log("Demo event tracked");
+            } else {
+                console.error("Amplitude not ready");
+            }
             showNotification("Demo clicked");
         }
 
