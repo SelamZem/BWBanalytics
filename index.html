@@ -13,9 +13,6 @@
     <script>
         window.addEventListener("load", function () {
 
-            // Session Replay (keep since they included it)
-            window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
-
             // Init SDK
             window.amplitude.init("fbeb01ce053fb485a758c6b2616de46b", {
                 fetchRemoteConfig: true,
