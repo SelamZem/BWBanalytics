@@ -25,8 +25,28 @@
                 }
             });
 
-            // Manual page view event
-            window.amplitude.track("page_viewed");
+            // Generate unique user ID for proper funnel tracking
+            function getUserId() {
+                let userId = localStorage.getItem('user_id');
+                if (!userId) {
+                    userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('user_id', userId);
+                    console.log("New user ID generated:", userId);
+                }
+                return userId;
+            }
+
+            // Set user ID for proper tracking
+            window.amplitude.setUserId(getUserId());
+            
+            // Manual page view event with user context
+            window.amplitude.track("page_viewed", {
+                user_id: getUserId(),
+                session_id: window.amplitude.getSessionId(),
+                timestamp: new Date().toISOString()
+            });
+            
+            console.log("Page viewed tracked for user:", getUserId());
         });
     </script>
     <!-- AMPLITUDE END -->
@@ -50,14 +70,28 @@
     </div>
 
     <script>
+        // Generate unique user ID for proper funnel tracking
+        function getUserId() {
+            let userId = localStorage.getItem('user_id');
+            if (!userId) {
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('user_id', userId);
+            }
+            return userId;
+        }
+
         function handleSignupClick() {
             // Ensure Amplitude is ready before tracking
             if (window.amplitude) {
-                window.amplitude.track("sign_up_clicked", {
+                const eventData = {
                     button_type: "signup",
-                    timestamp: new Date().toISOString()
-                });
-                console.log("Signup event tracked");
+                    timestamp: new Date().toISOString(),
+                    user_id: getUserId(),
+                    session_id: window.amplitude.getSessionId()
+                };
+                window.amplitude.track("sign_up_clicked", eventData);
+                console.log("Signup event tracked:", eventData);
+                console.log("Current user ID:", window.amplitude.getUserId());
             } else {
                 console.error("Amplitude not ready");
             }
@@ -67,11 +101,15 @@
         function handleDemoClick() {
             // Ensure Amplitude is ready before tracking
             if (window.amplitude) {
-                window.amplitude.track("request_demo_clicked", {
+                const eventData = {
                     button_type: "demo",
-                    timestamp: new Date().toISOString()
-                });
-                console.log("Demo event tracked");
+                    timestamp: new Date().toISOString(),
+                    user_id: getUserId(),
+                    session_id: window.amplitude.getSessionId()
+                };
+                window.amplitude.track("demo_clicked", eventData);
+                console.log("Demo event tracked:", eventData);
+                console.log("Current user ID:", window.amplitude.getUserId());
             } else {
                 console.error("Amplitude not ready");
             }
